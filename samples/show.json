@@ -1,0 +1,14 @@
+{
+  "show_id": "qinghe-78",
+  "frames": [
+    {"frame_id": "M7", "source": "scene-7-main", "width": 1, "height": 1, "rgb_hex": "112233"},
+    {"frame_id": "A7", "source": "scene-7-aux", "width": 1, "height": 1, "rgb_hex": "445566"},
+    {"frame_id": "Z8", "source": "scene-8-main", "width": 1, "height": 1, "rgb_hex": "778899"},
+    {"frame_id": "A8", "source": "scene-8-aux", "width": 1, "height": 1, "rgb_hex": "aabbcc"},
+    {"frame_id": "A8-new", "source": "scene-8-aux-alternate", "width": 1, "height": 1, "rgb_hex": "ddeeff"}
+  ],
+  "scenes": [
+    {"scene": 7, "screens": {"main": ["M7"], "aux": ["A7"]}},
+    {"scene": 8, "screens": {"main": ["Z8"], "aux": ["A8", "A8-new"]}}
+  ]
+}

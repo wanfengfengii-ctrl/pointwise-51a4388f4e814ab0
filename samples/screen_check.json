@@ -1,0 +1,10 @@
+{
+  "show_id": "band-demo",
+  "frames": [
+    {"frame_id": "Band-A", "source": "synthetic-Band-A", "width": 2, "height": 2, "rgb_hex": "0a2009112233445566778899"},
+    {"frame_id": "Band-B", "source": "synthetic-Band-B", "width": 2, "height": 2, "rgb_hex": "a0b1c2d3e4f5010203040506"}
+  ],
+  "scenes": [
+    {"scene": 8, "screens": {"main": ["Band-A"], "aux": ["Band-A", "Band-B"]}}
+  ]
+}
