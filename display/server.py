@@ -25,10 +25,12 @@ from handover.close import close_show
 from handover.retrieve import read_book
 from program.drafts import require_text
 from program.release import ShowBookStore, release
+from screencheck.service import finish_band, inspect_check, open_check, report_band, start_band
+from screencheck.store import CheckStore
 
 
 _SCHEMA_OWNERS = (FrameCatalog, ShowBookStore, ScreenStore, ReceiptLedger,
-                  SimulatedDisplay, PressStore, CaptureStore, BookStore)
+                  SimulatedDisplay, PressStore, CaptureStore, BookStore, CheckStore)
 
 
 def _connect(database: str | Path) -> sqlite3.Connection:
@@ -77,7 +79,36 @@ def _post(db: sqlite3.Connection, path: str, body: dict) -> dict:
         else:
             device.release_report(operation_id)
         return {'operation_id': operation_id, 'available': device.report_available(operation_id)}
+    if path == '/screen-check':
+        return _screen_check(db, body)
     raise KeyError('unknown_route')
+
+
+_SCREEN_CHECK_ACTIONS = {
+    'open': open_check,
+    'start': start_band,
+    'finish': finish_band,
+    'report': report_band,
+    'inspect': inspect_check,
+}
+_ACTION_FIELDS = {
+    'open': ('show_id', 'screen'),
+    'start': ('band', 'sample_id'),
+    'finish': ('sample_id',),
+    'report': ('sample_id',),
+    'inspect': (),
+}
+
+
+def _screen_check(db: sqlite3.Connection, body: dict) -> dict:
+    action = body.get('action')
+    if not isinstance(action, str) or action not in _SCREEN_CHECK_ACTIONS:
+        raise ValueError('invalid_fields' if action is None else 'invalid_action')
+    texts = ('action', 'check_id', *_ACTION_FIELDS[action])
+    raw = ('rgb_b64',) if action == 'finish' else ()
+    values = _parameters(body, texts, raw)
+    _, check_id, *rest = values
+    return _SCREEN_CHECK_ACTIONS[action](db, check_id, *rest).view()
 
 
 def _get(db: sqlite3.Connection, path: str, query: dict) -> dict | None:
